@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>fazilstore.com</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'CSS/list.css' %}">
+</head>
+<body>
+<h1>Libraby Management</h1>
+<table border="1px">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Published_date</th>
+    </tr>
+    {% for i in book %}
+    <tr>
+        <td>{{i.title}}</td>
+        <td>{{i.author}}</td>
+        <td>{{i.published_date}}</td>
+        <td><a href="{% url 'update_book' i.pk %}">EDIT BOOK</a></td>
+        <td><a href="{% url 'delete_book' i.pk %}">DELETE BOOK</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="{% url 'create_book' %}" style="
+    padding: 12px 14px;
+    margin-left: 600px;
+    margin-right: 20px;
+    font-size: 25px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    background: #3498db;
+    color: #fff;">ADD BOOK</a>
+<a href="{% url 'log_in' %}" style="
+    padding: 12px 14px;
+    font-size: 20px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    background: red;
+    color: #fff;">Log_out</a>
+</body>
+</html>
